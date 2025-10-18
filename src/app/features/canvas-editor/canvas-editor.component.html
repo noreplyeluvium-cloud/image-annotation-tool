@@ -1,0 +1,77 @@
+<div class="editor-container" *ngIf="!loading && task">
+  <div class="editor-header">
+    <div class="header-left">
+      <button class="btn btn-secondary" (click)="backToDashboard()">
+        ← Back
+      </button>
+      <h2>{{ task.title }}</h2>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" (click)="saveAnnotations()" [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save' }}
+      </button>
+      <button class="btn btn-success" (click)="markAsComplete()">
+        Mark Complete
+      </button>
+    </div>
+  </div>
+
+  <div class="editor-content">
+    <app-toolbar
+      [currentTool]="currentTool"
+      [canUndo]="canUndo()"
+      [canRedo]="canRedo()"
+      (toolChange)="onToolChange($event)"
+      (undo)="undo()"
+      (redo)="redo()"
+      (deleteSelected)="deleteSelected()"
+      (save)="saveAnnotations()"
+      (export)="exportAnnotations()"
+    ></app-toolbar>
+
+    <div class="canvas-container">
+      <div class="canvas-wrapper">
+        <canvas #fabricCanvas id="fabricCanvas"></canvas>
+      </div>
+
+      <div class="canvas-controls">
+        <div class="control-group">
+          <label>Color:</label>
+          <input type="color" [(ngModel)]="currentColor" (change)="changeColor(currentColor)" />
+          <span>{{ currentColor }}</span>
+        </div>
+
+        <div class="control-group">
+          <label>Stroke Width:</label>
+          <input
+            type="range"
+            min="1"
+            max="10"
+            [(ngModel)]="currentStrokeWidth"
+            (input)="changeStrokeWidth(currentStrokeWidth)"
+          />
+          <span>{{ currentStrokeWidth }}px</span>
+        </div>
+
+        <div class="control-group" *ngIf="currentTool === 'polygon' && polygonPoints.length > 0">
+          <button class="btn btn-sm btn-success" (click)="finishPolygon()">Finish Polygon ({{ polygonPoints.length }} points)</button>
+          <button class="btn btn-sm btn-secondary" (click)="cancelPolygon()">Cancel</button>
+        </div>
+
+        <div class="canvas-info-bar">
+          <p><strong>Tool:</strong> {{ currentTool }}</p>
+          <p><strong>Layer:</strong> {{ activeLayer?.name || 'None' }}</p>
+          <p *ngIf="activeLayer?.locked" style="color: red;"><strong>⚠ Layer is locked</strong></p>
+        </div>
+
+        <button class="btn btn-sm btn-primary" (click)="loadSavedAnnotations()" style="margin-top: 1rem;">
+          Load Saved Annotations
+        </button>
+      </div>
+    </div>
+
+    <app-layer-panel></app-layer-panel>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">Loading task...</div>

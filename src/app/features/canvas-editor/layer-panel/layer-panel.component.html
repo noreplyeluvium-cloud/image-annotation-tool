@@ -1,0 +1,53 @@
+<div class="layer-panel">
+  <div class="panel-header">
+    <h3>Layers</h3>
+    <button class="btn btn-sm" (click)="addLayer()">+ Add</button>
+  </div>
+
+  <div class="layer-list">
+    <div
+      *ngFor="let layer of layers"
+      class="layer-item"
+      [class.active]="layer.id === activeLayerId"
+      [class.locked]="layer.locked"
+      (click)="selectLayer(layer.id)"
+    >
+      <div class="layer-color" [style.background-color]="layer.color"></div>
+
+      <div class="layer-info">
+        <div class="layer-name" (dblclick)="renameLayer(layer)">
+          {{ layer.name }}
+        </div>
+        <div class="layer-controls">
+          <button class="layer-btn" (click)="toggleVisibility(layer.id, $event)" [title]="layer.visible ? 'Hide' : 'Show'">
+            {{ layer.visible ? '👁' : '👁‍🗨' }}
+          </button>
+          <button class="layer-btn" (click)="toggleLock(layer.id, $event)" [title]="layer.locked ? 'Unlock' : 'Lock'">
+            {{ layer.locked ? '🔒' : '🔓' }}
+          </button>
+          <button class="layer-btn" (click)="deleteLayer(layer.id, $event)" [disabled]="layers.length <= 1">
+            🗑
+          </button>
+        </div>
+      </div>
+
+      <div class="layer-opacity" *ngIf="layer.id === activeLayerId">
+        <label>Opacity:</label>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.1"
+          [value]="layer.opacity"
+          (input)="updateOpacity(layer.id, $event)"
+          (click)="$event.stopPropagation()"
+        />
+        <span>{{ (layer.opacity * 100).toFixed(0) }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <small>Double-click to rename</small>
+  </div>
+</div>

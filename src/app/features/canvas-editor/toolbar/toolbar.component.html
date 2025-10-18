@@ -1,0 +1,38 @@
+<div class="toolbar">
+  <div class="toolbar-section">
+    <h3>Drawing Tools</h3>
+    <div class="tool-buttons">
+      <button
+        *ngFor="let tool of tools"
+        class="tool-btn"
+        [class.active]="currentTool === tool.type"
+        (click)="selectTool(tool.type)"
+        [title]="tool.label"
+      >
+        <span class="tool-icon">{{ tool.icon }}</span>
+        <span class="tool-label">{{ tool.label }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toolbar-section">
+    <h3>Actions</h3>
+    <div class="action-buttons">
+      <button class="action-btn" (click)="onUndo()" [disabled]="!canUndo" title="Undo">
+        <span>↶ Undo</span>
+      </button>
+      <button class="action-btn" (click)="onRedo()" [disabled]="!canRedo" title="Redo">
+        <span>↷ Redo</span>
+      </button>
+      <button class="action-btn" (click)="onDelete()" title="Delete">
+        <span>🗑 Delete</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toolbar-section">
+    <h3>File</h3>
+    <button class="btn btn-primary" (click)="onSave()">💾 Save</button>
+    <button class="btn btn-secondary" (click)="onExport()">📥 Export</button>
+  </div>
+</div>
